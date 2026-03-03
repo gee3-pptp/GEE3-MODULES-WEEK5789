@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Grimoire Awakening</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google Font: Gothic -->
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Reset & base */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      height: 100vh;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'UnifrakturCook', serif;
+      color: #ff1a1a;
+      overflow: hidden;
+      text-align: center;
+      position: relative;
+    }
+
+    /* Red aura background pulse */
+    body::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, rgba(200,0,0,0.4), transparent 70%);
+      animation: pulse 4s infinite;
+      z-index: 0;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.05); }
+      100% { opacity: 0.3; transform: scale(1); }
+    }
+
+    /* Text */
+    .text {
+      font-size: 8vw; /* scales with screen width */
+      letter-spacing: 0.5vw;
+      line-height: 1.2;
+      text-shadow: 0 0 15px #ff4d4d, 0 0 30px #990000;
+      opacity: 0;
+      animation: fadeIn 3s forwards;
+      z-index: 1;
+      padding: 0 5vw; /* padding for small screens */
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    /* Subtle camera shake */
+    .shake {
+      animation: shake 0.4s ease-in-out 2;
+    }
+
+    @keyframes shake {
+      0% { transform: translate(1px, 1px); }
+      25% { transform: translate(-1px, 2px); }
+      50% { transform: translate(2px, -1px); }
+      75% { transform: translate(-2px, -2px); }
+      100% { transform: translate(0, 0); }
+    }
+
+    /* Fade out before PDF opens */
+    .fade-out {
+      animation: fadeOut 1.5s forwards;
+    }
+
+    @keyframes fadeOut {
+      to { opacity: 0; }
+    }
+
+    /* Ensure text scales for very small screens */
+    @media (max-width: 480px) {
+      .text {
+        font-size: 10vw;
+        letter-spacing: 0.3vw;
+      }
+    }
+  </style>
+
+  <script>
+    // Shake effect
+    setTimeout(function() {
+      document.body.classList.add("shake");
+    }, 2500);
+
+    // Fade out effect
+    setTimeout(function() {
+      document.body.classList.add("fade-out");
+    }, 4000);
+
+    // Redirect to PDF
+    setTimeout(function() {
+      window.location.href = "gee3-5789.pdf";
+    }, 5500);
+  </script>
+</head>
+
+<body>
+
+<div class="text">
+ANTI-MAGIC GRIMOIRE<br>
+AWAKENING
+</div>
+
+</body>
+</html>
